@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b2d" />
+    <title>TIMES JÁ | Campeonato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="campeonato-profissional.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-brand">
+          <div class="volley-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <h1>TIMES <span>JÁ</span></h1>
+            <p>
+              Central de partidas · Acompanhe os resultados e a classificação do
+              seu campeonato.
+            </p>
+          </div>
+        </div>
+        <div class="mode-pill" id="champBadge">Campeonato</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>Andamento do torneio</h2>
+            <p class="subtitle" id="championBanner">Carregando dados...</p>
+          </div>
+          <div class="controls-inline">
+            <button type="button" class="btn-outline" id="resetScoresBtn">
+              Zerar placares
+            </button>
+            <a
+              href="index.html"
+              class="btn-secondary"
+              style="text-decoration: none"
+              >Voltar ao início</a
+            >
+          </div>
+        </div>
+        <div id="championshipContent"></div>
+        <div id="bracketVisual" class="bracket-container">
+          <div id="bracketContent" class="bracket">
+            <!-- O chaveamento será gerado pelo JavaScript -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="campeonato.js" defer></script>
+  </body>
+</html>

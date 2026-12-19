@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIMES JÁ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="campeonato-profissional.css" />
+</head>
+<body>
+  
+<header class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-brand">
+      <div class="volley-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="hero-text">
+        <span class="brand-label">GESTÃO ESPORTIVA</span>
+        <h1>TIMES <span>JÁ</span></h1>
+        <p>
+          Organize equipes, sorteie partidas e gerencie
+          campeonatos em um só lugar.
+        </p>
+      </div>
+    </div>
+
+    <div class="mode-pill" id="modeBadge">
+      Campeonato · Grupos + Mata-mata · Sexteto
+    </div>
+
+  </div>
+</header>
+
+
+  <main class="container">
+    <!-- Passo 1 -->
+    <section class="card">
+      <h2>1. Escolha o tipo de jogo</h2>
+      <p class="subtitle">
+        Pelada sorteia e simula os jogos. Campeonato monta a tabela para você lançar os sets manualmente.
+      </p>
+
+      <div class="mode-grid" role="radiogroup" aria-label="Tipo de jogo">
+        <button type="button" class="mode-card" data-mode="pelada">
+          <strong>Pelada</strong>
+          <span>Você põe os participantes e os níveis (1 a 5). A gente sorteia e simula.</span>
+        </button>
+        <button type="button" class="mode-card active" data-mode="campeonato">
+          <strong>Campeonato</strong>
+          <span>Monta grupos e/ou mata-mata para você preencher os placares.</span>
+        </button>
+      </div>
+
+      <div class="format-block">
+        <span class="label">Formato</span>
+        <div class="segmented" role="group" aria-label="Formato do jogo">
+          <button type="button" class="seg-btn" data-format="2">Dupla</button>
+          <button type="button" class="seg-btn" data-format="4">Quarteto</button>
+          <button type="button" class="seg-btn active" data-format="6">Sexteto</button>
+        </div>
+        <p class="format-note" id="formatNote">6 jogadores por time. O clássico da quadra oficial.</p>
+      </div>
+
+      <div class="format-block" id="championshipStructureBlock">
+        <span class="label">Estrutura do campeonato</span>
+        <div class="segmented" role="group" aria-label="Estrutura do campeonato">
+          <button type="button" class="struct-btn active" data-structure="groups-knockout">
+            Fase de grupos + mata-mata
+          </button>
+          <button type="button" class="struct-btn" data-structure="knockout">
+            Mata-mata
+          </button>
+        </div>
+        <p class="format-note" id="structureNote">
+          Divide em grupos. Preencha os placares para classificar os melhores ao mata-mata.
+        </p>
+      </div>
+    </section>
+
+    <!-- Passo 2 -->
+    <section class="card">
+
+      <div class="section-head">
+        <div>
+          
+          <h2 id="step2Title">2. Monte os times</h2>
+          <p class="subtitle" id="step2Subtitle">Dê nome a cada time e ao seu elenco. O nível (1 a 5) define as chances de vitória.</p>
+        </div>
+        <div class="controls-inline">
+          <label class="field-compact" id="teamCountWrap">
+            <span>Número de times</span>
+            <select id="teamCount">
+              <option value="2">2 times</option>
+              <option value="4" selected>4 times</option>
+              <option value="6">6 times</option>
+              <option value="8">8 times</option>
+            </select>
+          </label>
+          <label class="field-compact hidden" id="playerCountWrap">
+            <span>Qtd. de jogadores</span>
+            <input type="number" id="playerCount" min="4" max="36" value="12" />
+          </label>
+          <button type="button" class="btn-outline" id="fillExampleBtn">Preencher com exemplo</button>
+        </div>
+    
+      </div>
+
+      <div class="teams-grid" id="teamsGrid"></div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn-primary" id="actionBtn">Gerar campeonato</button>
+        <button type="button" class="btn-secondary" id="clearBtn">Limpar campos</button>
+      </div>
+    </section>
+
+    <!-- Resultado / Tabela -->
+    <section class="card hidden" id="resultsSection">
+      <div class="section-head">
+        <div>
+          <h2 id="resultsTitle">Resultados</h2>
+          <p class="subtitle" id="championBanner"></p>
+        </div>
+      </div>
+      <div id="resultsContent"></div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
