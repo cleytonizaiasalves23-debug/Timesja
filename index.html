@@ -3,59 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TIMES JÁ</title>
+  <title>Simulador de Vôlei</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="campeonato-profissional.css" />
 </head>
 <body>
-  
-<header class="hero">
-  <div class="hero-inner">
-
-    <div class="hero-brand">
-      <div class="volley-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-brand">
+        <div class="volley-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Simulador<br /><span>de Vôlei</span></h1>
+          <p>Pelada sorteia times equilibrados por nível e sexo; campeonato gera a tabela em nova aba.</p>
+        </div>
       </div>
-
-      <div class="hero-text">
-        <span class="brand-label">GESTÃO ESPORTIVA</span>
-        <h1>TIMES <span>JÁ</span></h1>
-        <p>
-          Organize equipes, sorteie partidas e gerencie
-          campeonatos em um só lugar.
-        </p>
-      </div>
+      <div class="mode-pill" id="modeBadge">Campeonato · Grupos + Mata-mata · Sexteto</div>
     </div>
-
-    <div class="mode-pill" id="modeBadge">
-      Campeonato · Grupos + Mata-mata · Sexteto
-    </div>
-
-  </div>
-</header>
-
+  </header>
 
   <main class="container">
     <!-- Passo 1 -->
     <section class="card">
       <h2>1. Escolha o tipo de jogo</h2>
       <p class="subtitle">
-        Pelada sorteia e simula os jogos. Campeonato monta a tabela para você lançar os sets manualmente.
+        Pelada sorteia os times automaticamente equilibrando níveis e cotas. Campeonato monta a tabela para você lançar os sets manualmente.
       </p>
 
       <div class="mode-grid" role="radiogroup" aria-label="Tipo de jogo">
         <button type="button" class="mode-card" data-mode="pelada">
           <strong>Pelada</strong>
-          <span>Você põe os participantes e os níveis (1 a 5). A gente sorteia e simula.</span>
+          <span>Você põe a quantidade de jogadores, níveis (1 a 5) e sexo. A gente sorteia e equilibra.</span>
         </button>
         <button type="button" class="mode-card active" data-mode="campeonato">
           <strong>Campeonato</strong>
-          <span>Monta grupos e/ou mata-mata para você preencher os placares.</span>
+          <span>Monta grupos e/ou mata-mata em uma nova aba para você preencher os placares.</span>
         </button>
       </div>
 
@@ -87,12 +72,10 @@
 
     <!-- Passo 2 -->
     <section class="card">
-
       <div class="section-head">
         <div>
-          
           <h2 id="step2Title">2. Monte os times</h2>
-          <p class="subtitle" id="step2Subtitle">Dê nome a cada time e ao seu elenco. O nível (1 a 5) define as chances de vitória.</p>
+          <p class="subtitle" id="step2Subtitle">Dê nome a cada time e ao seu elenco. O nível (1 a 5) define o peso no torneio.</p>
         </div>
         <div class="controls-inline">
           <label class="field-compact" id="teamCountWrap">
@@ -110,7 +93,6 @@
           </label>
           <button type="button" class="btn-outline" id="fillExampleBtn">Preencher com exemplo</button>
         </div>
-    
       </div>
 
       <div class="teams-grid" id="teamsGrid"></div>
@@ -121,7 +103,7 @@
       </div>
     </section>
 
-    <!-- Resultado / Tabela -->
+    <!-- Resultado do Sorteio da Pelada -->
     <section class="card hidden" id="resultsSection">
       <div class="section-head">
         <div>
